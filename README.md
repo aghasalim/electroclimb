@@ -240,6 +240,27 @@ The pads that hold the robot could also scan the wall. With each pad's comb spli
 - **Researchers:** an open platform and benchmark for learned adhesion and climbing.
 - **Students:** a full robotics stack covering hardware, embedded, simulation, RL, vision and safety.
 
+## Sponsor this project
+
+ElectroClimb is built by one student, in the open. Everything a sponsor helps make is published: design files, test results and what went wrong.
+
+**Already supporting it:** [Feetech](https://www.feetechrc.com/) (14 STS3215 servos) and [AISLER](https://aisler.net/) (driver board PCBs).
+
+**Still needed for the first robot** (full list and status in [`hardware/BOM.md`](hardware/BOM.md)):
+
+| Need | Why it matters |
+|---|---|
+| High-voltage DC-DC modules, 0–3 kV, about 1 W (4 to 8) | The most expensive part of the robot: about €270 each |
+| High-voltage reed relays | Release each foot in about 1 ms |
+| 1-layer flex PCBs, 80 × 60 mm | The electroadhesive pads themselves |
+| Lab time with a high-voltage supply and probe | Measuring the real pad force, under supervision |
+| A concrete test wall with known defects | Testing WallScan, the in-wall sensing |
+| Raspberry Pi 5, battery, general electronics | The robot's computer and power |
+
+**In return:** your logo in this README and the build guide, your part named in the published design so others buy the same one, and measurements of your product in this use.
+
+**Get in touch:** open a [sponsorship issue](https://github.com/aghasalim/electroclimb/issues/new?template=sponsorship.md), or see the [sponsorship sheet](docs/ElectroClimb-Sponsorship.pdf).
+
 ## License
 
 Software, firmware and models: MIT, see [`LICENSE`](LICENSE).
