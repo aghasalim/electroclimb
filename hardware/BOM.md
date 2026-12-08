@@ -4,6 +4,25 @@ Written on 24 November 2026, status column updated on 8 December 2026. **Nothing
 
 Per-board and per-part detail: [driver board](foot/driver/bom.csv), [foot](foot/BUILD.md#parts), [printed parts and fasteners](robot/cad/README.md).
 
+## What the parts look like
+
+These are renders from the design files, not photos: nothing is built yet.
+
+<table>
+<tr>
+<td align="center"><img src="robot/cad/preview.png" width="380" alt="Printed frame CAD, two views"><br><sub>Printed frame: chassis, hip brackets, thighs, shin links (§5)</sub></td>
+<td align="center"><img src="foot/cad/preview.png" width="380" alt="Foot CAD, assembled and exploded"><br><sub>Foot: TPU carrier with the soft ankle, shin adapter (§4)</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="foot/preview/EA_Pad_80x60_F1_G1.svg" width="300" alt="Adhesion pad copper"><br><sub>Flex pad for adhesion: two comb electrodes, 80 × 60 mm (§4)</sub></td>
+<td align="center"><img src="foot/preview/WS_Pad_80x60_S8_W7_G2.svg" width="300" alt="WallScan test pad copper"><br><sub>WallScan test pad: 8 strips (foot level 1)</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="foot/driver/board_top.png" width="380" alt="Driver board top view"><br><sub>High-voltage driver board, 82 × 50 mm (§4)</sub></td>
+<td align="center"><img src="system/wiring_diagram.svg" width="380" alt="Wiring diagram"><br><sub>How the power, computer and feet are wired (§2, §3)</sub></td>
+</tr>
+</table>
+
 ## 1. Motion
 
 | Qty | Part | Notes | Price each | Source / status |
