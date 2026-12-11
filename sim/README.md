@@ -9,6 +9,7 @@ uv venv --python 3.12 .venv && uv pip install --python .venv -r sim/requirements
 cd sim
 ../.venv/bin/python check_physics.py    # holds on the wall with pads on, slides off without
 ../.venv/bin/python crawl_gait.py       # baseline gait climbs floor, 45 deg and vertical wall
+../.venv/bin/mjpython live.py           # watch it climb live in the MuJoCo viewer (also: ceiling, trot)
 ../.venv/bin/python make_assets.py      # regenerate meshes, textures and electroclimb.xml (only after design changes)
 ../.venv/bin/python render_media.py     # GIFs + hero image -> ../media/
 ../.venv/bin/python render_pillar.py    # climbing a 40 cm concrete pillar -> ../media/climb_pillar.gif
