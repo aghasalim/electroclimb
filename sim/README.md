@@ -73,6 +73,8 @@ This is the baseline the reinforcement-learning policy has to beat. It also show
 
 ## Reinforcement learning ([`rl_env.py`](rl_env.py), [`train.py`](train.py))
 
+> **The results in this section come from the original simulation, where a pad could grip on its edge, so they are too kind.** With pads that grip only when flat, 88 % becomes 42 %. See [Flat pads](#flat-pads-steering-the-corner-and-the-ceiling-trot).
+
 **Residual RL:** PPO (Stable-Baselines3) learns corrections on top of the crawl gait (12 joint offsets plus gait speed) instead of learning to climb from scratch. Training walls are randomised: tilt, grip 55–100 %, humidity, and sudden pad drop-outs.
 
 ```bash

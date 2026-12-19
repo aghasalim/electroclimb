@@ -172,7 +172,7 @@ flowchart LR
 
 Values come from [`tools/driver_calc.py`](../tools/driver_calc.py). Safety: microamp current limit, a 1 GΩ bleeder that makes the pad safe within about 2.5 s if anything fails, and an interlock switch on each foot.
 
-**Split pads:** each pad is two halves with their own driver. A random drop-out (driver fault, arc, dust) then only loses half a pad. In simulation this takes the plain gait from 80 % to 88 % success on the hardest test walls.
+**Split pads:** each pad is two halves with their own driver. A random drop-out (driver fault, arc, dust) then only loses half a pad. In simulation this takes the plain gait from 80 % to 88 % success on the hardest test walls (original simulation, where pads could grip on an edge; see [Results](#results)).
 
 ## How it learns
 

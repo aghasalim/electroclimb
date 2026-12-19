@@ -163,23 +163,23 @@ Two limits:
 
 ### Latest simulation results
 
-Success = no fall and at least 10 cm climbed in 20 s on 40 hard vertical test walls.
+Success = no fall and at least 10 cm climbed in 20 s on 40 hard vertical test walls. Pads grip only while they lie flat, as a real pad does.
 
-| | Success | Falls |
+| Split pads, soft ankle | Success | Falls |
 |---|---|---|
-| Crawl gait, one-piece pads | 80 % | 15 % |
-| Best RL policy, one-piece pads | 82 % | 12 % |
-| **Crawl gait, split pads** | **88 %** | **12 %** |
-| RL policy, split pads | 88 % | 12 % |
-| Crawl gait, split pads, +10 % pad force | **95 %** | **2 %** |
+| **Crawl gait** | **42 %** | **18 %** |
+| RL policy (PPO + curriculum), retrained under this rule | 42 % | 15 % |
+| Crawl gait, +10 % pad force | 60 % | 5 % |
+| **Crawl gait, clock 12 % faster** | **82 %** | **15 %** |
+| Crawl gait, clock 12 % faster, +10 % pad force | 92 % | 5 % |
 
-Splitting each pad into two independently driven halves fixes random pad drop-outs. The rest is a margin question: about 10 % more pad force (bigger pads or a lighter robot) takes the plain gait to 95 %. Details in [`sim/README.md`](sim/README.md).
+Most failures at 42 % are slowness, not falls: waiting for each pad to lie flat costs time. **Earlier versions of this page said 88 %.** That came from a simulation where a pad gripped with full force even when standing on its edge, which no real pad can do. Details and the older results: [`sim/README.md`](sim/README.md#flat-pads-steering-the-corner-and-the-ceiling-trot).
 
 ## AI in ElectroClimb
 
 | Part | Method | Result | Code |
 |---|---|---|---|
-| Climbing control | Residual RL on a crawl gait: PPO, SAC, curriculum, teacher-student distillation (DAgger) | 88 % on 40 hard walls; 95 % with 10 % more pad force | [`sim/`](sim/README.md) |
+| Climbing control | Residual RL on a crawl gait: PPO, SAC, curriculum, teacher-student distillation (DAgger) | 42 % on 40 hard walls, the same as the hand-written gait; the gait reaches 82 % with a 12 % faster clock | [`sim/`](sim/README.md) |
 | Crack detection | CNN on 40,000 concrete photos, tile scan of wall images | 99.25 % on 4,000 unseen photos | [`inspection/crack_model.py`](inspection/crack_model.py) |
 | Inspection assistant | RAG: BM25 over the FHWA Bridge Inspector's Reference Manual + Claude with page citations | answers and defect reports cite manual pages | [`inspection/rag.py`](inspection/rag.py) |
 | Subsurface sensing (WallScan) | Finite-difference field model + neural inverse on 36 electrode-pair capacitances | 91 % defect identification in simulation; untested on hardware | [`sensing/wallscan.py`](sensing/wallscan.py) |

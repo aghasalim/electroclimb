@@ -8,27 +8,29 @@ LinkedIn notes: best window Tue–Thu 7:30–9:00; put the repository link in th
 
 ## Post 1 · LinkedIn · the launch
 
-*Format: controlled comparison. Goal: comments. Image: `post_square.png` or `climb_wall_front.gif`.*
+*Format: the mistake and the fix. Goal: comments. Image: `pad_tilt.png` or `climb_wall_front.gif`.*
 
-I trained a wall-climbing robot for more than 40 million simulated steps. It got 2 points better.
+My simulated robot climbed 88% of my hardest walls. Then I looked closely at one foot.
 
-Then I changed one thing in the foot design. It got 8 points better.
+It was standing on its edge.
 
-Same robot. Same 40 test walls. The only difference was where the fix lived.
+The robot is ElectroClimb: an open-source quadruped meant to climb concrete, glass and wood with electroadhesive feet. Thin pads at up to 3 kV, a few microamps, no magnets, no suction.
 
-The robot is ElectroClimb: an open-source quadruped that sticks to concrete, glass and wood with electroadhesive feet. Thin pads at 3 kV, a few microamps, no magnets, no suction.
+A pad like that only holds where it lies flat. My physics engine didn't know that. It gave full grip as soon as any corner touched, and my pads were tilted about 30 degrees for most of every step.
 
-My plan was simple. Write a basic climbing gait, then let reinforcement learning make it great. 15 training runs later (PPO, a curriculum, a teacher that could see the true grip of every wall) the best policy climbed 82% of my hardest walls. The hand-written gait already did 80%.
+So I changed the rule: no flat contact, no grip. The robot fell off the wall.
 
-So I stopped tuning and looked at why it fell. Three walls failed for one reason: a pad lost its voltage for 20 milliseconds. No policy reacts in 20 ms.
+I tried to train my way out. Three million steps of reinforcement learning did no better than the gait I had written by hand.
 
-The fix was to split each pad in two halves with their own driver. A drop-out now loses half a pad. 88%, with no learning at all.
+The real problem was the ankle. It was far too stiff to let the pad lie down. With a soft one, the same gait climbs again.
 
-I'm a third-year student, and this was the most useful lesson of the project so far: I was asking the software to solve a hardware problem.
+The honest number is 42%, not 88%. Most of those failures are slowness, not falls, and running the gait 12% faster brings it to 82%.
 
-Everything is still simulation. The real robot comes next.
+I'm a third-year student, and I'm glad I found this before building the robot and not after.
 
-Where did you last try to fix in software what belonged in hardware?
+Everything is still simulation. The real pad test comes next.
+
+What did your simulation get wrong that you only noticed by looking closely?
 
 #robotics #reinforcementlearning
 
@@ -88,7 +90,7 @@ Thank you, Celina and the FEETECH team. The build log starts when the box lands.
 
 I'm building ElectroClimb: an open-source robot that walks up concrete, glass and wood on electroadhesive feet (3 kV, microamps, no magnets).
 
-So far in simulation: climbs a vertical wall, RL + hand-written gait at 88% on hard walls, crack detection at 99%.
+So far in simulation: climbs a vertical wall, walks under a ceiling, and passes 42% of my hardest walls (82% with a faster gait). Crack detection: 99% on unseen photos.
 
 Hardware next. github.com/aghasalim/electroclimb
 

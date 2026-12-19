@@ -125,4 +125,4 @@ The four high-voltage modules are the largest cost by far. With split pads it do
 | 4 driver boards with modules | about 128 g | Module 7.1 g from the datasheet; board and parts estimated at 25 g |
 | **Total** | **about 1.57 kg** | |
 
-The simulation assumes 1.46 kg. This build comes out about 7 % heavier, and about 0.13 kg more again with split pads. In simulation, 10 % more pad force took the success rate from 88 % to 95 %, so 7 % more weight costs a similar amount in the other direction. Before building the full robot: put the real mass into the simulation and run it again, and measure the real pad force (the hold test in the foot build guide).
+The simulation assumes 1.46 kg. This build comes out about 7 % heavier, and about 0.13 kg more again with split pads. In simulation with pads that grip only when flat, 10 % more pad force took the success rate on hard walls from 42 % to 60 %, so extra weight can be expected to cost success. Before building the full robot: put the real mass into the simulation and run it again, and measure the real pad force (the hold test in the foot build guide).
